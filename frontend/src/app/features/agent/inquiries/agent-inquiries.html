@@ -1,0 +1,70 @@
+<app-navbar />
+
+<main class="page">
+
+  <h1>Inquiries &amp; Viewings</h1>
+
+  @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+
+  <div class="tabs" role="tablist">
+    <button role="tab" type="button" [attr.aria-selected]="tab() === 'inquiries'" [class.active]="tab() === 'inquiries'" (click)="tab.set('inquiries')">
+      Inquiries ({{ inquiries().length }})
+    </button>
+    <button role="tab" type="button" [attr.aria-selected]="tab() === 'viewings'" [class.active]="tab() === 'viewings'" (click)="tab.set('viewings')">
+      Viewing requests ({{ viewings().length }})
+    </button>
+  </div>
+
+  @if (tab() === 'inquiries') {
+
+    @for (i of inquiries(); track i._id) {
+      <article class="row">
+        <div class="main">
+          <h3>{{ i.property?.title }}</h3>
+          <p class="muted">{{ i.user?.name }} · {{ i.user?.email }} · {{ i.user?.phone }}</p>
+          <p>{{ i.message }}</p>
+          <small class="muted">{{ i.createdAt | date: 'MMM d, y, h:mm a' }}</small>
+        </div>
+        <div class="actions">
+          <label [for]="'st-' + i._id" class="sr-only">Status</label>
+          <select [id]="'st-' + i._id" [value]="i.status" (change)="setInquiryStatus(i._id, $any($event.target).value)">
+            @for (s of inquiryStatuses; track s) { <option [value]="s" [selected]="s === i.status">{{ s }}</option> }
+          </select>
+          <a [routerLink]="['/messages']" [queryParams]="{ with: i.user?._id }">💬 Message</a>
+        </div>
+      </article>
+    } @empty {
+      <p class="muted">No inquiries yet.</p>
+    }
+
+  } @else {
+
+    @for (v of viewings(); track v._id) {
+      <article class="row">
+        <div class="main">
+          <h3>{{ v.property?.title }}</h3>
+          <p class="muted">{{ v.client?.name }} · {{ v.client?.email }} · {{ v.client?.phone }}</p>
+          <p><strong>{{ v.date | date: 'EEE, MMM d, y, h:mm a' }}</strong> — {{ v.status }}</p>
+          @if (v.note) { <p class="muted">“{{ v.note }}”</p> }
+        </div>
+        <div class="actions">
+          @if (v.status === 'Pending') {
+            <button type="button" (click)="setViewingStatus(v._id, 'Confirmed')">Confirm</button>
+          }
+          @if (v.status === 'Confirmed') {
+            <button type="button" (click)="setViewingStatus(v._id, 'Completed')">Mark completed</button>
+          }
+          @if (v.status === 'Pending' || v.status === 'Confirmed') {
+            <button type="button" class="danger" (click)="setViewingStatus(v._id, 'Cancelled')">Cancel</button>
+          }
+        </div>
+      </article>
+    } @empty {
+      <p class="muted">No viewing requests yet.</p>
+    }
+
+  }
+
+</main>
+
+<app-footer />

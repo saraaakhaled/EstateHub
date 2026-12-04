@@ -1,0 +1,95 @@
+<article class="property-card">
+
+  <div class="image-wrapper">
+
+    <img
+      [src]="imageSrc()"
+      [alt]="property().title"
+    >
+
+    <span class="listing-badge">
+      {{ property().listingType }}
+    </span>
+
+    <button
+      class="favorite-btn"
+      type="button"
+      aria-label="Add to favorites">
+      ♡
+    </button>
+
+  </div>
+
+
+  <div class="property-content">
+
+    <div class="price">
+      {{ property().price }}
+    </div>
+
+    <h3>
+      {{ property().title }}
+    </h3>
+
+    <p class="location">
+      ⌖ {{ property().location }}
+    </p>
+
+
+    <div class="details">
+
+      <span>
+        🛏 {{ property().bedrooms }} Beds
+      </span>
+
+      <span>
+        ◉ {{ property().bathrooms }} Baths
+      </span>
+
+      <span>
+        ▫ {{ property().area }} m²
+      </span>
+
+    </div>
+
+
+    <a
+      class="details-link"
+      [routerLink]="[
+        '/properties',
+        property()._id
+      ]"
+    >
+      View Details →
+    </a>
+
+
+    <!-- AGENT ACTIONS -->
+
+    @if (isOwner()) {
+
+      <div class="agent-actions">
+
+        <button
+          type="button"
+          class="edit-btn"
+          (click)="onEdit()"
+        >
+          ✏️ Edit
+        </button>
+
+        <button
+          type="button"
+          class="delete-btn"
+          (click)="onDelete()"
+        >
+          🗑️ Delete
+        </button>
+
+      </div>
+
+    }
+
+  </div>
+
+</article>

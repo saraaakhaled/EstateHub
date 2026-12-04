@@ -1,0 +1,171 @@
+.property-card {
+  overflow: hidden;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  transition: 0.3s ease;
+}
+
+.property-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-md);
+}
+
+.image-wrapper {
+  height: 240px;
+  position: relative;
+  overflow: hidden;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s ease;
+}
+
+.property-card:hover .image-wrapper img {
+  transform: scale(1.05);
+}
+
+.listing-badge {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  background: white;
+  color: var(--primary);
+  padding: 7px 11px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.favorite-btn {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: white;
+  font-size: 21px;
+  color: var(--text);
+  transition: 0.2s;
+}
+
+.favorite-btn:hover {
+  color: var(--danger);
+  transform: scale(1.08);
+}
+
+.property-content {
+  padding: 22px;
+}
+
+.price {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 18px;
+}
+
+.property-content h3 {
+  margin-top: 5px;
+  font-size: 18px;
+}
+
+.location {
+  margin-top: 5px;
+  color: var(--text-light);
+  font-size: 13px;
+}
+
+.details {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+  color: var(--text-light);
+  font-size: 12px;
+}
+
+.details-link {
+  display: block;
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 13px;
+}
+/* =========================
+   Agent Actions
+   ========================= */
+
+.agent-actions {
+
+  display: flex;
+
+  gap: 10px;
+
+  margin-top: 16px;
+
+  padding-top: 16px;
+
+  border-top: 1px solid var(--border);
+}
+
+
+.agent-actions button {
+
+  flex: 1;
+
+  padding: 10px 12px;
+
+  border-radius: 8px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: 0.2s ease;
+
+  font-family: inherit;
+}
+
+
+.edit-btn {
+
+  border: 1px solid var(--border);
+
+  background: white;
+
+  color: var(--primary);
+}
+
+
+.edit-btn:hover {
+
+  background: var(--primary);
+
+  color: white;
+}
+
+
+.delete-btn {
+
+  border: 1px solid #e5e5e5;
+
+  background: white;
+
+  color: var(--danger);
+}
+
+
+.delete-btn:hover {
+
+  background: var(--danger);
+
+  color: white;
+}

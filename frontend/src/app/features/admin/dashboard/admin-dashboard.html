@@ -1,0 +1,112 @@
+<app-navbar />
+
+<main class="admin-page">
+
+  <header class="admin-header">
+    <span class="eyebrow">ADMIN</span>
+    <h1>Platform Analytics</h1>
+  </header>
+
+  @if (error()) {
+    <p role="alert" class="error">{{ error() }}</p>
+  }
+
+  @if (stats(); as s) {
+
+    <section class="cards" aria-label="Key metrics">
+      <div class="card"><span>Users</span><strong>{{ s.totals.users }}</strong></div>
+      <div class="card"><span>Listings</span><strong>{{ s.totals.properties }}</strong></div>
+      <div class="card"><span>Inquiries</span><strong>{{ s.totals.inquiries }}</strong></div>
+      <div class="card"><span>Viewings</span><strong>{{ s.totals.appointments }}</strong></div>
+    </section>
+
+    <section class="charts">
+
+      <figure class="chart-box">
+        <figcaption>Listings by location</figcaption>
+        <div class="canvas-wrap">
+          <canvas id="chartLocation" role="img" [attr.aria-label]="'Listings by location. ' + summary(s.propertiesByLocation)"></canvas>
+        </div>
+      </figure>
+
+      <figure class="chart-box">
+        <figcaption>Average price by property type</figcaption>
+        <div class="canvas-wrap">
+          <canvas id="chartPrice" role="img" [attr.aria-label]="'Average price by type. ' + summary(s.avgPriceByType)"></canvas>
+        </div>
+      </figure>
+
+      <figure class="chart-box">
+        <figcaption>Viewings per month</figcaption>
+        <div class="canvas-wrap">
+          <canvas id="chartMonth" role="img" [attr.aria-label]="'Viewings per month. ' + summary(s.appointmentsByMonth)"></canvas>
+        </div>
+      </figure>
+
+      <figure class="chart-box">
+        <figcaption>Users by role</figcaption>
+        <div class="canvas-wrap">
+          <canvas id="chartRoles" role="img" [attr.aria-label]="'Users by role. ' + summary(s.usersByRole)"></canvas>
+        </div>
+      </figure>
+
+    </section>
+
+  }
+
+  <section class="users" aria-label="User management">
+
+    <h2>Users ({{ totalUsers() }})</h2>
+
+    <div class="toolbar">
+      <label class="sr-only" for="userSearch">Search users</label>
+      <input id="userSearch" type="search" placeholder="Search name or email..." [(ngModel)]="search" (input)="onFilterChange()" />
+
+      <label class="sr-only" for="roleFilter">Filter by role</label>
+      <select id="roleFilter" [(ngModel)]="roleFilter" (change)="onFilterChange()">
+        <option value="">All roles</option>
+        <option value="Admin">Admin</option>
+        <option value="Agent">Agent</option>
+        <option value="Buyer">Buyer</option>
+      </select>
+    </div>
+
+    <div class="table-scroll">
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th></th></tr>
+        </thead>
+        <tbody>
+          @for (u of users(); track u._id) {
+            <tr>
+              <td>{{ u.name }}</td>
+              <td>{{ u.email }}</td>
+              <td>
+                <select [attr.aria-label]="'Role for ' + u.name" [value]="u.role" (change)="changeRole(u, $any($event.target).value)">
+                  <option value="Buyer">Buyer</option>
+                  <option value="Agent">Agent</option>
+                  <option value="Admin">Admin</option>
+                </select>
+              </td>
+              <td>{{ u.isActive ? 'Active' : 'Disabled' }}</td>
+              <td>{{ u.createdAt.slice(0, 10) }}</td>
+              <td>
+                <button type="button" (click)="toggleActive(u)">{{ u.isActive ? 'Disable' : 'Enable' }}</button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <nav class="pager" aria-label="Users pagination">
+      <button type="button" [disabled]="page === 1" (click)="goTo(page - 1)">← Prev</button>
+      <span aria-live="polite">Page {{ page }} of {{ totalPages() }}</span>
+      <button type="button" [disabled]="page === totalPages()" (click)="goTo(page + 1)">Next →</button>
+    </nav>
+
+  </section>
+
+</main>
+
+<app-footer />

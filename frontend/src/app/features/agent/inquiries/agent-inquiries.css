@@ -1,0 +1,17 @@
+.page { max-width: 1000px; margin: 0 auto; padding: 32px 16px 64px; }
+.tabs { display: flex; gap: 8px; margin: 16px 0; flex-wrap: wrap; }
+.tabs button { padding: 10px 16px; border-radius: 999px; border: 1px solid #9ca3af; background: #fff; cursor: pointer; }
+.tabs button.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
+.row { display: flex; gap: 16px; justify-content: space-between; flex-wrap: wrap; background: #fff; border: 1px solid #e5e7eb; border-radius: 12px; padding: 16px; margin-bottom: 12px; }
+.main { flex: 1 1 320px; }
+.main h3 { margin: 0 0 4px; }
+.actions { display: flex; flex-direction: column; gap: 8px; min-width: 170px; }
+.actions button, .actions select { padding: 9px 12px; border-radius: 8px; border: 1px solid #1d4ed8; background: #fff; color: #1d4ed8; cursor: pointer; }
+.actions button:hover { background: #1d4ed8; color: #fff; }
+.actions button.danger { border-color: #b91c1c; color: #b91c1c; }
+.actions button.danger:hover { background: #b91c1c; color: #fff; }
+.actions a { color: #1d4ed8; }
+.muted { color: #4b5563; font-size: 14px; }
+.error { color: #b91c1c; }
+button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

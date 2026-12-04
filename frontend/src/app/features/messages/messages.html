@@ -1,0 +1,47 @@
+<app-navbar />
+
+<main class="chat">
+
+  <aside class="list" aria-label="Conversations">
+    <h2>Messages</h2>
+    @for (c of conversations(); track c.user?._id) {
+      <button type="button" class="conv" [class.on]="active()?._id === c.user?._id" (click)="open(c.user)">
+        <strong>{{ c.user?.name }}</strong>
+        @if (c.unread > 0) { <span class="badge" aria-label="{{ c.unread }} unread">{{ c.unread }}</span> }
+        <small>{{ c.lastMessage }}</small>
+      </button>
+    } @empty {
+      <p class="muted">No conversations yet. Open a property and click “Message Agent”.</p>
+    }
+  </aside>
+
+  <section class="thread" aria-label="Conversation">
+
+    @if (active(); as a) {
+
+      <header><h2>{{ a.name }}</h2></header>
+
+      <div class="scroll" #scroller aria-live="polite">
+        @for (m of thread(); track m._id) {
+          <div class="bubble" [class.mine]="isMine(m)">
+            <p>{{ m.body }}</p>
+            <small>{{ m.createdAt | date: 'MMM d, h:mm a' }}</small>
+          </div>
+        }
+      </div>
+
+      @if (error()) { <p role="alert" class="error">{{ error() }}</p> }
+
+      <div class="composer">
+        <label for="draft" class="sr-only">Write a message</label>
+        <input id="draft" type="text" maxlength="2000" placeholder="Write a message..." [(ngModel)]="draft" (keyup.enter)="send()" />
+        <button type="button" (click)="send()" [disabled]="!draft.trim()">Send</button>
+      </div>
+
+    } @else {
+      <p class="muted pad">Select a conversation to start chatting.</p>
+    }
+
+  </section>
+
+</main>
