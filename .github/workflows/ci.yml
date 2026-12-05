@@ -28,18 +28,14 @@ jobs:
       - run: npm run build
         env: { API_URL: "https://example.invalid" }
 
-  # Render (backend) and Vercel (frontend) auto-deploy from `main` via their Git integrations;
-  # this job only triggers the Render deploy hook after tests pass and verifies the live health check.
-  deploy:
+  # Vercel redeploys both projects automatically on push to main (Git integration).
+  smoke:
     if: github.ref == 'refs/heads/main' && github.event_name == 'push'
     needs: [backend, frontend]
     runs-on: ubuntu-latest
     steps:
-      - name: Trigger Render deploy
-        if: ${{ secrets.RENDER_DEPLOY_HOOK != '' }}
-        run: curl -fsS -X POST "${{ secrets.RENDER_DEPLOY_HOOK }}"
-      - name: Smoke-test live API
+      - name: Smoke-test live API (set repo variable API_URL)
         if: ${{ vars.API_URL != '' }}
         run: |
-          sleep 60
+          sleep 90
           curl -fsS --retry 10 --retry-delay 15 "${{ vars.API_URL }}/api/health"

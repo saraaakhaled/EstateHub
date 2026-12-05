@@ -2,7 +2,8 @@ import { Component, OnDestroy, OnInit, signal, ElementRef, ViewChild } from '@an
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, interval } from 'rxjs';
+import { environment } from '../../../environments/environment';
 import { Navbar } from '../../shared/components/navbar/navbar';
 import { MessageService } from '../../core/services/message';
 import { Auth } from '../../core/services/auth';
@@ -39,6 +40,24 @@ export class Messages implements OnInit, OnDestroy {
     const withId = this.route.snapshot.queryParamMap.get('with');
     if (withId) {
       this.open({ _id: withId, name: 'Conversation' });
+    }
+
+    // No WebSocket (e.g. Vercel serverless): poll every 8s instead
+    if (!environment.realtime) {
+      this.sub.add(
+        interval(8000).subscribe(() => {
+          this.loadConversations();
+          const current = this.active();
+          if (current) {
+            this.messages.getThread(current._id).subscribe((t) => {
+              if (t.length !== this.thread().length) {
+                this.thread.set(t);
+                this.scrollDown();
+              }
+            });
+          }
+        })
+      );
     }
 
     // Real-time: new messages pushed over the WebSocket

@@ -18,7 +18,7 @@ export class MessageService {
   // Opens the real-time connection (idempotent). Safe to call after every login / page load.
   connect(): void {
     const token = localStorage.getItem('token');
-    if (!token || this.socket?.connected) {
+    if (!environment.realtime || !token || this.socket?.connected) {
       return;
     }
     this.disconnect();

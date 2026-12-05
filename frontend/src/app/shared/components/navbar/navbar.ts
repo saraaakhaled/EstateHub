@@ -1,6 +1,7 @@
 import { Component, OnInit, OnDestroy, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
-import { Subscription } from 'rxjs';
+import { Subscription, interval } from 'rxjs';
+import { environment } from '../../../../environments/environment';
 import { Auth } from '../../../core/services/auth';
 import { MessageService } from '../../../core/services/message';
 
@@ -36,6 +37,17 @@ export class Navbar implements OnInit, OnDestroy {
     });
 
     this.sub = this.messages.incomingNotification$.subscribe(() => this.unread.update((n) => n + 1));
+
+    if (!environment.realtime) {
+      this.sub.add(
+        interval(30000).subscribe(() =>
+          this.messages.getNotificationList().subscribe({
+            next: (items) => this.unread.set(items.filter((n) => !n.readAt).length),
+            error: () => {}
+          })
+        )
+      );
+    }
   }
 
   ngOnDestroy(): void {

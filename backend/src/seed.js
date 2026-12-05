@@ -29,16 +29,14 @@ const CITIES = [
 ];
 const TYPES = ["Apartment", "Villa", "House", "Office", "Land", "Chalet"];
 
-async function main() {
-  if (!process.env.MONGO_URI) throw new Error("MONGO_URI is not set");
-  await mongoose.connect(process.env.MONGO_URI);
-
-  if (process.argv.includes("--reset")) {
+// Seeds demo data into the CURRENT mongoose connection. Returns { seeded: boolean }.
+async function seedDatabase({ reset = false } = {}) {
+  if (reset) {
     await Promise.all([User, Property, Amenity, Inquiry, Favorite, ViewingAppointment, Message, Notification, RefreshToken].map((m) => m.deleteMany({})));
     console.log("Collections cleared");
   } else if (await User.exists({ email: "admin@estatehub.com" })) {
     console.log("Demo data already present. Use `npm run seed:reset` to rebuild.");
-    return mongoose.disconnect();
+    return { seeded: false };
   }
 
   const password = await bcrypt.hash(PASSWORD, 12);
@@ -107,7 +105,16 @@ async function main() {
 
   console.log(`Seeded: ${await User.countDocuments()} users, ${properties.length} properties, ${amenities.length} amenities.`);
   console.log(`Demo logins (password: ${PASSWORD}): admin@estatehub.com / agent@estatehub.com / buyer@estatehub.com`);
-  await mongoose.disconnect();
+  return { seeded: true };
 }
 
-main().catch((e) => { console.error(e); process.exit(1); });
+module.exports = { seedDatabase };
+
+if (require.main === module) {
+  (async () => {
+    if (!process.env.MONGO_URI) throw new Error("MONGO_URI is not set");
+    await mongoose.connect(process.env.MONGO_URI);
+    await seedDatabase({ reset: process.argv.includes("--reset") });
+    await mongoose.disconnect();
+  })().catch((e) => { console.error(e); process.exit(1); });
+}

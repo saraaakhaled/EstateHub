@@ -1,4 +1,4 @@
-const { connect, disconnect, clearDb, api, makeUser, auth, propertyBody } = require("./helpers");
+﻿const { connect, disconnect, clearDb, api, makeUser, auth, propertyBody } = require("./helpers");
 const Property = require("../src/models/Property");
 const ViewingAppointment = require("../src/models/ViewingAppointment");
 const Notification = require("../src/models/Notification");
@@ -124,5 +124,48 @@ describe("Admin", () => {
     expect((await api().patch(`/api/v1/admin/users/${admin.user._id}`).set(auth(admin.token)).send({ role: "Buyer" })).status).toBe(400);
     const list = await api().get("/api/v1/admin/users?limit=1&page=1").set(auth(admin.token));
     expect(list.headers["x-total-count"]).toBe("2");
+  });
+});
+
+describe("Cron job endpoints (Vercel Cron)", () => {
+  test("reject requests without the correct CRON_SECRET", async () => {
+    process.env.CRON_SECRET = "cron-secret-value";
+    expect((await api().get("/api/v1/jobs/reminders")).status).toBe(401);
+    expect((await api().get("/api/v1/jobs/reminders").set("Authorization", "Bearer wrong-secret-valu")).status).toBe(401);
+  });
+
+  test("run when the secret matches", async () => {
+    process.env.CRON_SECRET = "cron-secret-value";
+    const ok = await api().get("/api/v1/jobs/reminders").set("Authorization", "Bearer cron-secret-value");
+    expect(ok.status).toBe(200);
+    expect(ok.body).toEqual({ reminded: 0 });
+    const report = await api().get("/api/v1/jobs/weekly-report").set("Authorization", "Bearer cron-secret-value");
+    expect(report.status).toBe(200);
+  });
+
+  test("are closed when CRON_SECRET is not configured", async () => {
+    delete process.env.CRON_SECRET;
+    expect((await api().get("/api/v1/jobs/reminders")).status).toBe(401);
+  });
+});
+
+describe("One-time seed endpoint", () => {
+  test("requires the Bearer secret, rejects query secrets, and is idempotent", async () => {
+    process.env.CRON_SECRET = "cron-secret-value";
+
+    expect((await api().post("/api/v1/jobs/seed")).status).toBe(401);
+    expect((await api().get("/api/v1/jobs/seed?key=cron-secret-value")).status).toBe(401);
+
+    const first = await api()
+      .post("/api/v1/jobs/seed")
+      .set("Authorization", "Bearer cron-secret-value");
+    expect(first.status).toBe(200);
+    expect(first.body).toEqual({ seeded: true });
+
+    const second = await api()
+      .post("/api/v1/jobs/seed")
+      .set("Authorization", "Bearer cron-secret-value");
+    expect(second.status).toBe(200);
+    expect(second.body).toEqual({ seeded: false });
   });
 });

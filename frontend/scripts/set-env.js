@@ -1,5 +1,5 @@
 // Generates src/environments/environment.prod.ts from the API_URL environment variable.
-// Vercel: Project Settings -> Environment Variables -> API_URL = https://your-api.onrender.com
+// Vercel: Set API_URL to your deployed Vercel backend URL.
 const fs = require('fs');
 const path = require('path');
 
@@ -9,9 +9,13 @@ if (!apiUrl && process.env.VERCEL) {
   process.exit(1);
 }
 
+// Vercel serverless uses polling instead of WebSockets.
+const realtime = !process.env.VERCEL;
+
 const content = `export const environment = {
   production: true,
-  apiUrl: '${apiUrl || 'http://localhost:3000'}'
+  apiUrl: '${apiUrl || 'http://localhost:3000'}',
+  realtime: ${realtime}
 };
 `;
 fs.writeFileSync(path.join(__dirname, '..', 'src', 'environments', 'environment.prod.ts'), content);

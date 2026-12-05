@@ -50,6 +50,7 @@ function createApp() {
   v1.use("/notifications", require("./routes/notifications"));
   v1.use("/amenities", require("./routes/amenities"));
   v1.use("/admin", require("./routes/admin"));
+  v1.use("/jobs", require("./routes/jobs"));
   app.use("/api/v1", v1);
 
   app.use(notFound);

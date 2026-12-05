@@ -1,0 +1,8 @@
+{
+  "version": 2,
+  "rewrites": [{ "source": "/(.*)", "destination": "/api" }],
+  "crons": [
+    { "path": "/api/v1/jobs/reminders", "schedule": "0 7 * * *" },
+    { "path": "/api/v1/jobs/weekly-report", "schedule": "0 8 * * 1" }
+  ]
+}
