@@ -1,17 +1,14 @@
+
 /* =========================
    Properties Page
-   ========================= */
+========================= */
 
 .properties-page {
   min-height: 100vh;
   background: var(--background);
 }
 
-
-
-/* =========================
-   Hero
-   ========================= */
+/* Hero */
 
 .properties-hero {
   padding: 55px 0 35px;
@@ -24,157 +21,264 @@
 
 .eyebrow {
   display: block;
-
   color: var(--primary);
-
   font-size: 11px;
   font-weight: 700;
-
   letter-spacing: 1.5px;
-
   margin-bottom: 8px;
 }
 
 .hero-content h1 {
   font-family: 'Playfair Display', serif;
-
   font-size: 40px;
   font-weight: 600;
-
   color: var(--text);
-
   margin: 0 0 8px;
 }
 
 .hero-content p {
   color: var(--text-light);
-
   font-size: 14px;
-
   margin: 0;
 }
 
+/* =========================
+   Search & Filters
+========================= */
 
+.filters-section {
+  padding: 10px 0 35px;
+}
+
+.filters-card {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 24px;
+  box-shadow: 0 8px 30px rgba(30, 50, 40, 0.06);
+
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+  align-items: end;
+}
+
+/* Search field */
+
+.search-field {
+  grid-column: 1 / -1;
+}
+
+.filter-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  min-width: 0;
+}
+
+.filter-field label {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.search-input-wrap {
+  position: relative;
+}
+
+.search-icon {
+  position: absolute;
+  left: 17px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 17px;
+  pointer-events: none;
+}
+
+.filter-field input,
+.filter-field select {
+  width: 100%;
+  height: 48px;
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #fafbfa;
+  color: var(--text);
+  font-family: inherit;
+  font-size: 14px;
+  padding: 0 14px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s,
+              background 0.2s;
+}
+
+.filter-field input {
+  padding-left: 45px;
+}
+
+.filter-field input::placeholder {
+  color: #9a9f9b;
+}
+
+.filter-field input:focus,
+.filter-field select:focus {
+  border-color: var(--primary);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(31, 112, 91, 0.10);
+}
+
+/* Actions */
+
+.filter-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  grid-column: 1 / -1;
+  margin-top: 2px;
+}
+
+.search-btn {
+  height: 46px;
+  padding: 0 25px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.search-btn:hover {
+  filter: brightness(0.92);
+  transform: translateY(-1px);
+}
+
+.clear-btn {
+  height: 46px;
+  padding: 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #ffffff;
+  color: var(--text-light);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.clear-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+  background: #f5faf7;
+}
 
 /* =========================
    Properties Section
-   ========================= */
+========================= */
 
 .properties-section {
   padding: 10px 0 80px;
 }
 
-
-
-/* =========================
-   Results Header
-   ========================= */
+/* Results Header */
 
 .results-header {
   display: flex;
-
   justify-content: space-between;
-
   align-items: flex-end;
-
   margin-bottom: 25px;
 }
 
 .results-header h2 {
   font-family: 'Playfair Display', serif;
-
   font-size: 27px;
   font-weight: 600;
-
   color: var(--text);
-
   margin: 0 0 5px;
 }
 
 .results-header p {
   color: var(--text-light);
-
   font-size: 13px;
-
   margin: 0;
 }
 
-
-
-/* =========================
-   Property Grid
-   ========================= */
+/* Property Grid */
 
 .property-grid {
   display: grid;
-
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
 }
 
-
-
-/* =========================
-   Empty State
-   ========================= */
+/* Empty State */
 
 .empty-state {
   text-align: center;
-
   padding: 70px 20px;
-
   background: #ffffff;
-
   border: 1px solid var(--border);
-
   border-radius: 14px;
 }
 
 .empty-icon {
   font-size: 42px;
-
   margin-bottom: 12px;
 }
 
 .empty-state h3 {
   font-family: 'Playfair Display', serif;
-
   font-size: 22px;
-
   color: var(--text);
-
   margin: 0 0 8px;
 }
 
 .empty-state p {
   color: var(--text-light);
-
   font-size: 13px;
-
-  margin: 0;
+  margin: 0 0 12px;
 }
 
+.reset-btn {
+  padding: 10px 18px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: #ffffff;
+  color: var(--text);
+  cursor: pointer;
+  font-family: inherit;
+}
 
+.reset-btn:hover:not(:disabled) {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.reset-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
 
 /* =========================
    Responsive
-   ========================= */
+========================= */
 
 @media (max-width: 1000px) {
-
   .property-grid {
-    grid-template-columns:
-      repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .filters-card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
-
-
 @media (max-width: 650px) {
-
   .properties-hero {
     padding: 40px 0 25px;
   }
@@ -183,8 +287,32 @@
     font-size: 32px;
   }
 
+  .filters-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 16px;
+  }
+
+  .search-field,
+  .filter-actions {
+    grid-column: auto;
+  }
+
+  .filter-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-btn,
+  .clear-btn {
+    width: 100%;
+  }
+
   .property-grid {
     grid-template-columns: 1fr;
   }
 
+  .results-header h2 {
+    font-size: 23px;
+  }
 }

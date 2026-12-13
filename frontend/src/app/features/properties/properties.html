@@ -1,11 +1,10 @@
+
 <div class="properties-page">
 
   <app-navbar></app-navbar>
 
-
   <!-- HERO -->
   <section class="properties-hero">
-
     <div class="container">
 
       <div class="hero-content">
@@ -25,11 +24,10 @@
       </div>
 
     </div>
-
   </section>
 
 
-  <!-- FILTERS -->
+  <!-- SEARCH & FILTERS -->
   <section class="filters-section">
 
     <div class="container">
@@ -39,16 +37,25 @@
         <!-- Search -->
         <div class="filter-field search-field">
 
-          <label>
-            Search
+          <label for="property-search">
+            Search Properties
           </label>
 
-          <input
-            type="text"
-            placeholder="Search by title or location..."
-            [(ngModel)]="searchText"
-            (input)="applyFilters()"
-          />
+          <div class="search-input-wrap">
+
+            <span class="search-icon">
+              ⌕
+            </span>
+
+            <input
+              id="property-search"
+              type="text"
+              placeholder="Search by property title or location..."
+              [(ngModel)]="searchText"
+              (input)="applyFilters()"
+            />
+
+          </div>
 
         </div>
 
@@ -56,11 +63,12 @@
         <!-- Property Type -->
         <div class="filter-field">
 
-          <label>
+          <label for="property-type">
             Property Type
           </label>
 
           <select
+            id="property-type"
             [(ngModel)]="selectedType"
             (change)="applyFilters()"
           >
@@ -88,6 +96,7 @@
             <option value="Chalet">
               Chalet
             </option>
+
             <option value="Land">
               Land
             </option>
@@ -100,11 +109,12 @@
         <!-- Location -->
         <div class="filter-field">
 
-          <label>
+          <label for="property-location">
             Location
           </label>
 
           <select
+            id="property-location"
             [(ngModel)]="selectedLocation"
             (change)="applyFilters()"
           >
@@ -128,15 +138,19 @@
             <option value="Sheikh Zayed">
               Sheikh Zayed
             </option>
+
             <option value="Zamalek">
               Zamalek
             </option>
+
             <option value="Alexandria">
               Alexandria
             </option>
+
             <option value="North Coast">
               North Coast
             </option>
+
             <option value="Hurghada">
               Hurghada
             </option>
@@ -149,11 +163,12 @@
         <!-- Price Range -->
         <div class="filter-field">
 
-          <label>
+          <label for="property-price">
             Price Range
           </label>
 
           <select
+            id="property-price"
             [(ngModel)]="selectedPrice"
             (change)="applyFilters()"
           >
@@ -185,27 +200,54 @@
 
         <!-- Sort -->
         <div class="filter-field">
-          <label>
+
+          <label for="property-sort">
             Sort By
           </label>
+
           <select
+            id="property-sort"
             [(ngModel)]="sortBy"
             (change)="applyFilters()"
           >
-            <option value="newest">Newest</option>
-            <option value="price_asc">Price: Low to High</option>
-            <option value="price_desc">Price: High to Low</option>
+
+            <option value="newest">
+              Newest
+            </option>
+
+            <option value="price_asc">
+              Price: Low to High
+            </option>
+
+            <option value="price_desc">
+              Price: High to Low
+            </option>
+
           </select>
+
         </div>
 
-        <!-- Clear Filters -->
-        <button
-          type="button"
-          class="clear-btn"
-          (click)="clearFilters()"
-        >
-          Clear
-        </button>
+
+        <!-- Actions -->
+        <div class="filter-actions">
+
+          <button
+            type="button"
+            class="search-btn"
+            (click)="applyFilters()"
+          >
+            Search Properties
+          </button>
+
+          <button
+            type="button"
+            class="clear-btn"
+            (click)="clearFilters()"
+          >
+            Clear Filters
+          </button>
+
+        </div>
 
       </div>
 
@@ -218,7 +260,6 @@
   <section class="properties-section">
 
     <div class="container">
-
 
       <!-- Results Header -->
       <div class="results-header">
@@ -251,10 +292,10 @@
           ) {
 
             <app-property-card
-  [property]="property"
-  (edit)="editProperty($event)"
-  (delete)="deleteProperty($event)">
-</app-property-card>
+              [property]="property"
+              (edit)="editProperty($event)"
+              (delete)="deleteProperty($event)">
+            </app-property-card>
 
           }
 
@@ -268,13 +309,15 @@
 
         <nav
           aria-label="Pagination"
-          style="display:flex;justify-content:center;align-items:center;gap:16px;margin:32px 0;">
+          style="display:flex;justify-content:center;align-items:center;gap:16px;margin:32px 0;"
+        >
 
           <button
             type="button"
             class="reset-btn"
             [disabled]="page === 1"
-            (click)="goToPage(page - 1)">
+            (click)="goToPage(page - 1)"
+          >
             ← Previous
           </button>
 
@@ -286,7 +329,8 @@
             type="button"
             class="reset-btn"
             [disabled]="page === totalPages"
-            (click)="goToPage(page + 1)">
+            (click)="goToPage(page + 1)"
+          >
             Next →
           </button>
 
